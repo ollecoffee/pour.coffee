@@ -192,7 +192,7 @@ import { site } from '../data/config.json';
     <div class="card card-border bg-base-200 p-4 mb-8">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-sm">
         <div><div class="font-bold text-primary text-lg"><span data-scale="15">15</span>g</div>Coffee</div>
-        <div><div class="font-bold text-primary text-lg"><span data-scale="250">250</span>g</div>Water</div>
+        <div><div class="font-bold text-primary text-lg"><span data-scale="250" data-water>250 ml</span></div>Water</div>
         <div><div class="font-bold text-primary text-lg">93°C</div>Temperature</div>
         <div><div class="font-bold text-primary text-lg">~3 min</div>Total Time</div>
       </div>
@@ -211,15 +211,15 @@ import { site } from '../data/config.json';
     </BrewStep>
 
     <BrewStep step={4} title="Bloom" duration="0:00–0:45">
-      <p>Dump in the grounds, start your timer, pour <strong>~<span data-scale="40">40</span>g of water</strong> in a slow spiral. The bed will puff up and bubble as CO₂ escapes. Fresh coffee blooms more. Wait until 0:45.</p>
+      <p>Dump in the grounds, start your timer, pour <strong>~<span data-scale="40" data-water>40 ml</span> of water</strong> in a slow spiral. The bed will puff up and bubble as CO₂ escapes. Fresh coffee blooms more. Wait until 0:45.</p>
     </BrewStep>
 
     <BrewStep step={5} title="Main pour" duration="0:45–1:30">
-      <p>Pour in slow circles from the center out. Don't hit the paper walls. Bring it up to <strong>~<span data-scale="150">150</span>g</strong>. Take your time, a thin steady stream beats a fast splash.</p>
+      <p>Pour in slow circles from the center out. Don't hit the paper walls. Bring it up to <strong>~<span data-scale="150" data-water>150 ml</span></strong>. Take your time, a thin steady stream beats a fast splash.</p>
     </BrewStep>
 
     <BrewStep step={6} title="Top up" duration="1:30–2:00">
-      <p>Same circles, bring it to <strong><span data-scale="250">250</span>g total</strong>. You're done pouring.</p>
+      <p>Same circles, bring it to <strong><span data-scale="250" data-water>250 ml</span> total</strong>. You're done pouring.</p>
     </BrewStep>
 
     <BrewStep step={7} title="Wait" duration="2:00–3:00">
@@ -245,7 +245,7 @@ import { site } from '../data/config.json';
       <RecipeCard
         title="My daily driver"
         coffee="15g"
-        water="250g"
+        water="250 ml"
         ratio="1:16.7"
         grind="Medium-fine"
         temp="93°C / 200°F"
@@ -255,7 +255,7 @@ import { site } from '../data/config.json';
       <RecipeCard
         title="Hoffmann method"
         coffee="15g"
-        water="250g"
+        water="250 ml"
         ratio="1:16.7"
         grind="Medium (finer than you'd think)"
         temp="Boiling"
@@ -264,7 +264,7 @@ import { site } from '../data/config.json';
       <RecipeCard
         title="Need-to-wake-up"
         coffee="18g"
-        water="250g"
+        water="250 ml"
         ratio="1:13.9"
         grind="Medium"
         temp="92°C / 198°F"
@@ -273,7 +273,7 @@ import { site } from '../data/config.json';
       <RecipeCard
         title="Iced (summer savior)"
         coffee="20g"
-        water="150g hot + 100g ice in cup"
+        water="150 ml hot + 100 g ice in cup"
         ratio="1:12.5"
         grind="Medium-fine"
         temp="96°C / 205°F"
@@ -401,12 +401,17 @@ import { site } from '../data/config.json';
     const WATER_PER_CUP_G = 250;
     const DRIPPER_CAPACITY_G = 500;
 
+    // Scaled as grams and labelled as millilitres. Exact at 4°C only; at 93°C 250g is
+    // nearer 260ml. Deliberate simplification, since the kettle is filled cold.
+    const formatWater = (ml) => (ml >= 1000 ? `${+(ml / 1000).toFixed(2)} L` : `${ml} ml`);
+
     const render = () => {
       const cups = Number(slider.value);
       const water = cups * WATER_PER_CUP_G;
 
       for (const el of targets) {
-        el.textContent = String(Number(el.getAttribute("data-scale")) * cups);
+        const value = Number(el.getAttribute("data-scale")) * cups;
+        el.textContent = el.hasAttribute("data-water") ? formatWater(value) : String(value);
       }
 
       if (out) out.textContent = `Scaled for ${cups} ${cups === 1 ? "cup" : "cups"}`;
