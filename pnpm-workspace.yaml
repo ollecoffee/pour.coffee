@@ -1,0 +1,2 @@
+# Same 2-day buffer Renovate applies, so a manual `pnpm add` cannot skip it.
+minimumReleaseAge: 2880
