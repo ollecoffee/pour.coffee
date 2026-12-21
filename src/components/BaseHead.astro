@@ -15,12 +15,15 @@ export interface Props {
 const { title, description, image = '/pour-coffee.png', ogType = 'website' } = Astro.props;
 let resolvedImageReference: string;
 if (typeof image === 'string') {
-    resolvedImageReference = image;
+    resolvedImageReference = new URL(image, Astro.site).href;
 } else {
+    // Unsized this emits the full-size original, and crawlers handle JPEG better than webp.
     const imageData = await getImage({
         src: image,
+        width: 1200,
+        format: 'jpeg',
     });
-    resolvedImageReference = imageData.src;
+    resolvedImageReference = new URL(imageData.src, Astro.site).href;
 }
 ---
 

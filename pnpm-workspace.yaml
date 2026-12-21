@@ -1,4 +1,0 @@
-# pnpm fails the install on unreviewed dependency build scripts. esbuild's
-# postinstall is not needed: its platform binary arrives as an optional dependency.
-allowBuilds:
-  esbuild: false
