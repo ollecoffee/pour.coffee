@@ -1,2 +1,2 @@
-# Same 2-day buffer Renovate applies, so a manual `pnpm add` cannot skip it.
-minimumReleaseAge: 2880
+# Same 3-day npm wait config:best-practices gives Renovate, for manual installs too.
+minimumReleaseAge: 4320
